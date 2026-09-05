@@ -182,6 +182,7 @@
         <button onclick="showPage('pastpapers')">Past Papers</button>
         <button onclick="showPage('vr')">Virtual Reality</button>
         <button onclick="showPage('games')">🎥Games</button>
+        <button onclick="showPage('study planner')">🎥Study Planner</button>
         <button onclick="showPage('progress')">📊 Progress</button>
         <button class="ghost" onclick="exportData()">Export data</button>
         <button class="ghost" onclick="logout()">Logout</button>
@@ -327,6 +328,16 @@
     <div class="card">
       <h3>🎥Games</h3>
       <div class="games" id="gamesLinks"></div>
+      <p class="muted">These playlists are curated for Grade 8 Mathematics and Natural Science topics. Open in a new tab to study with video explanations.</p>
+      <button onclick="showPage('dashboard')">Back</button>
+    </div>
+  </section>
+
+   <!-- Study planner -->
+  <section id="study planner" class="page">
+    <div class="card">
+      <h3>🎥Study Planner</h3>
+      <div class="study planner" id="studyplannerLinks"></div>
       <p class="muted">These playlists are curated for Grade 8 Mathematics and Natural Science topics. Open in a new tab to study with video explanations.</p>
       <button onclick="showPage('dashboard')">Back</button>
     </div>
@@ -668,16 +679,12 @@ const data = {
 /* ---------- Tutoring links (Grade 8 Math & NS YouTube playlists) ---------- */
 const tutoringLinks = {
   Math: [
-    { term:"Term 1", link:"https://youtube.com/playlist?list=PLMvLkjEgxhrFLFj9ETMltsHhpuoN9QgBP&si=s7ujWO1DvrVf47Ur" },
-    { term:"Term 2", link:"https://youtube.com/playlist?list=PLMvLkjEgxhrFP4v9J_FDhdE2OP8S5c8--&si=QAXNyILKMWW9Tnfr" },
-    { term:"Term 3", link:"https://youtube.com/playlist?list=PLMvLkjEgxhrGIgSpyYuzO2v2yzWF7gMVb&si=lA-BDwPnd1BaY01X" },
-    { term:"Term 4", link:"https://youtube.com/playlist?list=PL_hH_UnJEDMoH8BNmOMPeG7dqjEC34XN3&si=DQgSRq505gqqaVbi" }
+    { term:"Maths videos", link:"https://drive.google.com/drive/folders/1utwuqb6RAVrDv6hCkUo2OLHbjI4C0mQs" },
+   
   ],
   NS: [
-    { term:"Term 1", link:"https://youtube.com/playlist?list=PLvZ6IPqQfC-Lz1g3PcDEepuYyeZO_25tn&si=1boz5eO9UGRQjvX6" },
-    { term:"Term 2", link:"https://youtube.com/playlist?list=PLu1NO-9LJUHDY-y2TtDUBC3XNjSuedM_4&si=cV_klAV1edsZquyJ" },
-    { term:"Term 3", link:"https://youtube.com/playlist?list=PLMvLkjEgxhrH7Otlu8uwGwHGO0FxugzfQ&feature=shared" },
-    { term:"Term 4", link:"https://youtube.com/playlist?list=PLMvLkjEgxhrGEYCECDkbAObsaTO8ePT1D&feature=shared" }
+    { term:"Ns Videos", link:"https://drive.google.com/drive/folders/1c6OF7zUlD9sjx5NSDjPrJnlRTGvS2gGc" },
+    
   ]
 };
 
@@ -724,7 +731,15 @@ const vr = {
 
 const games = {
   Games: [
-    { term:"games", link:"https://hlayi2010.github.io/Puzzlehub/" }
+    { term:"games", link:"https://hlayi2010.github.io/expovr/" }
+    
+],
+ 
+}
+
+const studyplanner = {
+  StudyPlanner: [
+    { term:"study planner", link:"https://hlayi2010.github.io/learn-path/" }
     
 ],
  
@@ -745,6 +760,7 @@ function showPage(id){
   if(id==='grade9') renderGrade9();
   if(id==='progress') renderProgress();
   if(id==='games')renderGames();
+  if(id==='study planner')renderStudyPlanner();
   if(id==='notes') renderNotes();
   if(id==='quiz') prepareQuiz();
 }
@@ -891,6 +907,26 @@ function renderGames(){
     });
   }
 }
+
+/* ----Study planner ---- */
+function renderStudyPlanner(){
+  const cont = $('studyplannerLinks');
+  cont.innerHTML = '';
+  const obj =studyplanner;
+  for(const subj in obj){
+    let h = document.createElement('h4');
+    h.innerText = subj;
+    cont.appendChild(h);
+    obj[subj].forEach(item=>{
+      const a = document.createElement('a');
+      a.href = item.link; a.target = '_blank';
+      a.innerText = `${item.term} study planner`;
+      cont.appendChild(a);
+    });
+  }
+}
+
+
 
 /* ---- Past Papers ---- */
 function renderPapers(){
@@ -1125,3 +1161,4 @@ function printJSON(v){ alert(JSON.stringify(v, null, 2).slice(0,2000)); }
 </script>
 </body>
 </html>
+
